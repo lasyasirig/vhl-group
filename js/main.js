@@ -170,3 +170,24 @@ if (shots.length) {
     if (e.key === "ArrowRight") show(current + 1);
   });
 }
+
+// Project map (OpenStreetMap, no key needed). Pins come from js/projects.js
+document.querySelectorAll("[data-map]").forEach(box => {
+  if (typeof L === "undefined") { box.hidden = true; return; }
+  const map = L.map(box, {scrollWheelZoom:false, dragging:!L.Browser.mobile}).setView([12.9716, 77.5946], 10);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  const icon = L.divIcon({className:"pin", iconSize:[22,22], iconAnchor:[11,26], popupAnchor:[0,-24]});
+  const layer = L.layerGroup().addTo(map);
+  const show = type => {
+    layer.clearLayers();
+    const list = PROJECTS.filter(p => p.lat && p.lng && (type === "all" || p.type === type));
+    list.forEach(p => L.marker([p.lat, p.lng], {icon, title:p.name, alt:p.name})
+      .bindPopup(`<strong>${p.name}</strong><br>${p.location}<br><a href="project.html?id=${p.id}">View project &rarr;</a>`)
+      .addTo(layer));
+    if (list.length) map.fitBounds(list.map(p => [p.lat, p.lng]), {padding:[50,50], maxZoom:12});
+  };
+  show("all");
+  document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => show(b.dataset.filter)));
+});
