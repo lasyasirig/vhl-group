@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,6 +23,8 @@
         <button class="pill" data-filter="infrastructure">Infrastructure</button>
       </div>
       <div class="grid" data-projects="0"></div>
+      <p class="label">/ Where we build: Bengaluru and around</p>
+      <div class="map" data-map></div>
     </section>
     <section class="section cta reveal">
       <h2>Have something <em>to build?</em></h2>
@@ -29,6 +32,7 @@
     </section>
   </main>
   <footer id="site-footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
 </body>

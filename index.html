@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,6 +28,11 @@
       <p class="label">/ Selected projects</p>
       <div class="grid" data-projects="3"></div>
       <p><a class="pill" href="portfolio.html">All projects &rarr;</a></p>
+    </section>
+    <section class="section">
+      <p class="label">/ Where we build</p>
+      <h2>Bengaluru and around</h2>
+      <div class="map" data-map></div>
     </section>
     <!-- Replace the zeros with your real numbers, or delete this section -->
     <section class="section stats">
@@ -68,6 +74,7 @@
     </section>
   </main>
   <footer id="site-footer"></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
 </body>
