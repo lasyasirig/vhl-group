@@ -1,5 +1,5 @@
 /* Change these colours to rebrand the whole site */
-:root{--ink:#111a44;--paper:#ffffff;--gold:#b06a3b;--navy:#111a44;--pad:clamp(20px,5vw,80px)}
+:root{--ink:#28374a;--paper:#d3c7ad;--gold:#754437;--navy:#28374a;--pad:clamp(20px,5vw,80px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--navy);line-height:1.5;overflow-x:hidden}
@@ -48,10 +48,10 @@ h3{font-weight:500;font-size:1.35rem}
 .stats strong{display:block;font-weight:300;font-size:clamp(3.5rem,8vw,7rem);line-height:1;color:var(--gold)}
 
 .dark{background:var(--ink);color:var(--paper)}
-.dark .num,.dark .label{color:#d9925f}
+.dark .num,.dark .label{color:#d3c7ad}
 .service{display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:36px 0;border-top:1px solid rgba(255,255,255,.16)}
 .service h3{font-size:clamp(1.5rem,3vw,2.4rem)}
-.service p{color:#bfc2da}
+.service p{color:#d9d2c0}
 .num{color:var(--gold)}
 .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 .steps li{counter-increment:s;border-top:2px solid var(--gold);padding-top:18px}
@@ -69,7 +69,7 @@ input:focus,textarea:focus{border-color:var(--gold);outline:0;box-shadow:0 1px 0
 form .pill{justify-self:start}
 .hp{display:none}
 
-footer{background:var(--ink);color:#c9cbe0;padding:80px var(--pad) 110px;overflow:hidden}
+footer{background:var(--ink);color:#d9d2c0;padding:80px var(--pad) 110px;overflow:hidden}
 .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px}
 footer nav{display:grid;gap:6px}
 .wordmark{font-size:14vw;font-weight:600;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:var(--gold);line-height:1.2;margin:40px 0}
@@ -116,7 +116,7 @@ h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-
 .stats.line::after{background:#d8d8d8}
 
 /* Lightbox */
-.lightbox{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:56px 16px 90px;background:rgba(10,13,36,.96)}
+.lightbox{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:56px 16px 90px;background:rgba(24,33,45,.96)}
 .lightbox[open]{display:grid;place-items:center}
 .lightbox img{max-width:100%;max-height:calc(100vh - 160px);object-fit:contain}
 .lightbox button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:none;color:#fff;font-size:1.3rem;cursor:pointer}
@@ -143,3 +143,14 @@ h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-
 .map .leaflet-tile-pane{filter:grayscale(1) contrast(.95) brightness(1.04)}
 .pin::before{content:"";display:block;width:22px;height:22px;background:var(--gold);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .map .leaflet-popup-content a{color:var(--gold);font-weight:600}
+
+/* Areia, Verde opaco, Terra queimada, Azul */
+.pill.solid,.pill:hover{color:#f3eee2}
+.card p,label,.service p{color:#4c4a3d}
+.dark .service p{color:#d9d2c0}
+.stats{background:#6b6751;border:0;color:#f3eee2}
+.stats strong{color:#f3eee2}
+.stats.line::after{background:transparent}
+.wordmark{color:#d3c7ad}
+.map,input,textarea{border-color:#a99f86}
+body:has(.hero) .logo{color:#f3eee2}
