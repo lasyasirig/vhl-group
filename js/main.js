@@ -63,7 +63,7 @@ if (detail) {
        </section>
        <section class="section dark">
          <p class="label">/ Gallery</p>
-         <div class="grid">${p.photos.map((f,n) => `<a href="images/${f}" target="_blank"><img src="images/${f}" alt="${p.name}, photo ${n+1}" loading="lazy"></a>`).join("")}</div>
+         <div class="grid">${p.photos.map((f,n) => `<a class="reveal" data-lightbox href="images/${f}"><img src="images/${f}" alt="${p.name}, photo ${n+1}" loading="lazy"></a>`).join("")}</div>
          <a class="pill" href="portfolio.html">&larr; All projects</a>
          <a class="pill" href="project.html?id=${next.id}">Next: ${next.name} &rarr;</a>
        </section>`;
@@ -134,3 +134,39 @@ if (form) form.addEventListener("submit", async e => {
     status.textContent = "Could not send. Please call or email us instead.";
   }
 });
+
+// Divider lines draw themselves when they come into view
+const lines = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("drawn"); lines.unobserve(e.target); }
+}), {threshold:0.2});
+document.querySelectorAll(".service,.facts div,.steps li,.value,.stats").forEach(el => {
+  el.classList.add("line"); lines.observe(el);
+});
+
+// Lightbox: gallery photos open full screen
+const shots = [...document.querySelectorAll("[data-lightbox]")];
+if (shots.length) {
+  document.body.insertAdjacentHTML("beforeend",
+    `<dialog class="lightbox" aria-label="Photo viewer">
+       <img alt="">
+       <button class="lb-close" aria-label="Close">&times;</button>
+       <button class="lb-prev" aria-label="Previous photo">&larr;</button>
+       <button class="lb-next" aria-label="Next photo">&rarr;</button>
+     </dialog>`);
+  const box = document.querySelector(".lightbox"), big = box.querySelector("img");
+  let current = 0;
+  const show = n => {
+    current = (n + shots.length) % shots.length;
+    big.src = shots[current].href;
+    big.alt = shots[current].querySelector("img").alt;
+  };
+  shots.forEach((a,n) => a.addEventListener("click", e => { e.preventDefault(); show(n); box.showModal(); }));
+  box.querySelector(".lb-close").onclick = () => box.close();
+  box.querySelector(".lb-prev").onclick = () => show(current - 1);
+  box.querySelector(".lb-next").onclick = () => show(current + 1);
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+  box.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+}
