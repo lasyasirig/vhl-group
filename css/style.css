@@ -94,3 +94,30 @@ footer nav{display:grid;gap:6px}
 .whatsapp{position:fixed;right:18px;bottom:18px;z-index:11;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1f8f4e;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .whatsapp svg{width:30px;height:30px}
 @media(max-width:800px){.whatsapp{bottom:78px;right:12px}}
+
+/* Serif accent */
+h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+
+/* Image wipe-in */
+.reveal img{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) .15s,transform .5s}
+.reveal.in img{clip-path:inset(0)}
+
+/* Drawing lines */
+.line{position:relative;border-top-color:transparent!important}
+.line::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.7,0,.2,1) .2s}
+.line.drawn::after{transform:scaleX(1)}
+.service.line::after{background:rgba(255,255,255,.3)}
+.steps li.line::after{top:-2px;height:2px}
+.stats.line::after{background:#d8d8d8}
+
+/* Lightbox */
+.lightbox{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:56px 16px 90px;background:rgba(10,13,36,.96)}
+.lightbox[open]{display:grid;place-items:center}
+.lightbox img{max-width:100%;max-height:calc(100vh - 160px);object-fit:contain}
+.lightbox button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:none;color:#fff;font-size:1.3rem;cursor:pointer}
+.lightbox button:hover{background:var(--gold);border-color:var(--gold)}
+.lb-close{top:16px;right:16px}
+.lb-prev{bottom:24px;left:calc(50% - 60px)}
+.lb-next{bottom:24px;left:calc(50% + 12px)}
+
+@media(prefers-reduced-motion:reduce){.reveal img{clip-path:none}.line::after{transform:scaleX(1)}}
