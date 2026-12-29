@@ -1,5 +1,5 @@
 /* Change these colours to rebrand the whole site */
-:root{--ink:#0d0d0d;--paper:#f7f4ee;--gold:#b8934f;--navy:#14213d;--pad:clamp(20px,5vw,80px)}
+:root{--ink:#111a44;--paper:#ffffff;--gold:#b06a3b;--navy:#111a44;--pad:clamp(20px,5vw,80px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--navy);line-height:1.5;overflow-x:hidden}
@@ -39,13 +39,13 @@ h3{font-weight:500;font-size:1.35rem}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
 [hidden]{display:none!important}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;border-block:1px solid #ddd3bf}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;border-block:1px solid #e8e0cc}
 .stats strong{display:block;font-weight:300;font-size:clamp(3.5rem,8vw,7rem);line-height:1;color:var(--gold)}
 
-.dark{background:var(--ink);color:var(--paper)}
-.service{display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:36px 0;border-top:1px solid #333}
+.dark{background:var(--paper);color:var(--navy)}
+.service{display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;padding:36px 0;border-top:1px solid #e4e4e4}
 .service h3{font-size:clamp(1.5rem,3vw,2.4rem)}
-.service p{color:#aaa}
+.service p{color:#666}
 .num{color:var(--gold)}
 .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 .steps li{counter-increment:s;border-top:2px solid var(--gold);padding-top:18px}
@@ -58,12 +58,12 @@ h3{font-weight:500;font-size:1.35rem}
 .contact ul{list-style:none;margin-top:30px;font-size:1.2rem;line-height:2}
 form{display:grid;gap:22px;align-content:start}
 label{display:grid;gap:6px;font-size:.9rem;color:#6b6b6b}
-input,textarea{font:inherit;color:var(--navy);background:none;border:0;border-bottom:1px solid #bdb29a;padding:8px 0}
+input,textarea{font:inherit;color:var(--navy);background:none;border:0;border-bottom:1px solid #cccccc;padding:8px 0}
 input:focus,textarea:focus{border-color:var(--gold);outline:0;box-shadow:0 1px 0 var(--gold)}
 form .pill{justify-self:start}
 .hp{display:none}
 
-footer{background:var(--ink);color:#bbb;padding:80px var(--pad) 110px;overflow:hidden}
+footer{background:var(--ink);color:#c9cbe0;padding:80px var(--pad) 110px;overflow:hidden}
 .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px}
 footer nav{display:grid;gap:6px}
 .wordmark{font-size:14vw;font-weight:600;letter-spacing:-.05em;text-align:center;white-space:nowrap;color:var(--gold);line-height:1.2;margin:40px 0}
