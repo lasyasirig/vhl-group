@@ -14,7 +14,7 @@ const here = location.pathname.split("/").pop() || "index.html";
 const links = PAGES.map(([u,t]) => `<a href="${u}"${u===here?' aria-current="page"':''}>${t}</a>`).join("");
 
 document.getElementById("site-header").innerHTML =
-  `<a class="logo" href="index.html">${SITE.name}</a><nav class="dock" aria-label="Main">${links}</nav>`;
+  `<a class="logo" href="index.html"><img src="images/favicon.svg" alt="">${SITE.name}</a><nav class="dock" aria-label="Main">${links}</nav>`;
 document.getElementById("site-footer").innerHTML =
   `<div class="cols"><p>${SITE.address}<br>${SITE.phone}<br>${SITE.email}</p><nav>${links}</nav></div>
    <div class="wordmark" aria-hidden="true">${SITE.name}</div>
@@ -38,7 +38,7 @@ document.querySelectorAll("[data-projects]").forEach(grid => {
   const limit = Number(grid.dataset.projects) || PROJECTS.length;
   grid.innerHTML = PROJECTS.slice(0, limit).map(p =>
     `<a class="card reveal" data-cat="${p.type}" href="project.html?id=${p.id}">
-       <img src="images/${p.photos[0]}" alt="${p.name}" loading="lazy">
+       <span class="shot"><img src="images/${p.photos[0]}" alt="${p.name}" loading="lazy"><span class="view" aria-hidden="true">View project &rarr;</span></span>
        <h3>${p.name}</h3><p>${cap(p.type)} &middot; ${p.location} &middot; ${p.year}</p>
      </a>`).join("");
 });
