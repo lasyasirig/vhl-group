@@ -4,7 +4,8 @@ const SITE = {
   phone: "+91 00000 00000",
   email: "hello@example.com",
   address: "Your office address, City",
-  formKey: "" // free access key from web3forms.com
+  formKey: "", // free access key from web3forms.com
+  whatsapp: "910000000000" // country code + number, digits only
 };
 
 const PAGES = [["index.html","Home"],["portfolio.html","Portfolio"],["services.html","Services"],
@@ -23,6 +24,51 @@ const details = document.getElementById("contact-details");
 if (details) details.innerHTML =
   `<li><a href="tel:${SITE.phone.replace(/\s/g,"")}">${SITE.phone}</a></li>
    <li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>${SITE.address}</li>`;
+
+// WhatsApp button on every page
+const wa = text => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+document.body.insertAdjacentHTML("beforeend",
+  `<a class="whatsapp" href="${wa("Hello " + SITE.name + ", I would like to discuss a project.")}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.3A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c-1 1-.6 3 1.5 5s4 2.600 5 1.500l.3-1.200-2.100-1-.9 1c-1.200-.5-2.200-1.500-2.700-2.700l1-.9-1-2.100z" fill="currentColor"/></svg>
+  </a>`);
+
+// Project cards, built from js/projects.js
+const cap = s => s[0].toUpperCase() + s.slice(1);
+document.querySelectorAll("[data-projects]").forEach(grid => {
+  const limit = Number(grid.dataset.projects) || PROJECTS.length;
+  grid.innerHTML = PROJECTS.slice(0, limit).map(p =>
+    `<a class="card reveal" data-cat="${p.type}" href="project.html?id=${p.id}">
+       <img src="images/${p.photos[0]}" alt="${p.name}" loading="lazy">
+       <h3>${p.name}</h3><p>${cap(p.type)} &middot; ${p.location} &middot; ${p.year}</p>
+     </a>`).join("");
+});
+
+// Project detail page: project.html?id=...
+const detail = document.getElementById("project");
+if (detail) {
+  const id = new URLSearchParams(location.search).get("id");
+  const i = PROJECTS.findIndex(p => p.id === id);
+  if (i < 0) {
+    detail.innerHTML = `<section class="section top"><h1>Project not found</h1><a class="pill" href="portfolio.html">See all projects &rarr;</a></section>`;
+  } else {
+    const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    document.title = `${p.name} | ${SITE.name}`;
+    const facts = [["Type",cap(p.type)],["Location",p.location],["Year",p.year],["Area",p.area],["Status",p.status]];
+    detail.innerHTML =
+      `<section class="hero" style="--img:url('../images/${p.photos[0]}')"><div class="hero-text"><h1>${p.name}</h1></div></section>
+       <section class="section">
+         <dl class="facts">${facts.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+         <p class="summary">${p.summary}</p>
+         <a class="pill solid" href="${wa("Hello, I am interested in a project like " + p.name + ".")}" target="_blank" rel="noopener">Ask about this on WhatsApp &rarr;</a>
+       </section>
+       <section class="section dark">
+         <p class="label">/ Gallery</p>
+         <div class="grid">${p.photos.map((f,n) => `<a href="images/${f}" target="_blank"><img src="images/${f}" alt="${p.name}, photo ${n+1}" loading="lazy"></a>`).join("")}</div>
+         <a class="pill" href="portfolio.html">&larr; All projects</a>
+         <a class="pill" href="project.html?id=${next.id}">Next: ${next.name} &rarr;</a>
+       </section>`;
+  }
+}
 
 // Words light up one by one as you scroll
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
